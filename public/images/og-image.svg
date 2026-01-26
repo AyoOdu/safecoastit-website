@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0F2A44"/>
+
+  <!-- Gradient overlay -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1F6F78;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#0F2A44;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grad)"/>
+
+  <!-- Logo icon -->
+  <g transform="translate(100, 250)">
+    <path d="M -30 -20 A 40 40 0 0 1 30 -20" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 30 -20 A 40 40 0 0 1 0 40" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 0 40 A 40 40 0 0 1 -30 -20" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-30" cy="-20" r="10" fill="#ffffff"/>
+    <circle cx="30" cy="-20" r="10" fill="#ffffff"/>
+    <circle cx="0" cy="40" r="10" fill="#ffffff"/>
+  </g>
+
+  <!-- Text -->
+  <text x="200" y="280" font-family="system-ui, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Safe Coast IT Services</text>
+  <text x="200" y="360" font-family="system-ui, sans-serif" font-size="36" fill="#1F6F78">eCommerce &amp; Marketplace Solutions</text>
+  <text x="200" y="420" font-family="system-ui, sans-serif" font-size="28" fill="rgba(255,255,255,0.7)">Perth, Western Australia</text>
+
+  <!-- Bottom bar -->
+  <rect y="580" width="1200" height="50" fill="#1F6F78"/>
+  <text x="600" y="615" font-family="system-ui, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">safecoastit.com | 0431 905 982</text>
+</svg>

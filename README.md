@@ -1,64 +1,67 @@
-# Astro Starter Kit: Blog
+# Safe Coast IT Services Website
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/astro-blog-starter-template)
+Business website for Safe Coast IT Services - eCommerce & Marketplace Solutions based in Wellard, Western Australia.
 
-![Astro Template Preview](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
-
-<!-- dash-content-start -->
-
-Create a blog with Astro and deploy it on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
-
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-- ✅ Built-in Observability logging
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+## Quick Start
 
 ```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/astro-blog-starter-template
+npm install      # Install dependencies
+npm run dev      # Start dev server at localhost:4321
+npm run build    # Build for production
 ```
 
-A live public deployment of this template is available at [https://astro-blog-starter-template.templates.workers.dev](https://astro-blog-starter-template.templates.workers.dev)
+## Editing Content
 
-## 🚀 Project Structure
+All website content is configurable through data files:
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### `src/data/site.ts`
+- Contact details (email, phone, location, ABN)
+- Hero section (headline, subheadline, CTAs)
+- Services list
+- About section
+- Trust signals
+- Service areas (WA suburbs)
+- SEO keywords
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### `src/consts.ts`
+- Site title (SEO optimized)
+- Meta description
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+## Project Structure
 
-Any static assets, like images, can be placed in the `public/` directory.
+```
+src/
+├── components/
+│   ├── BaseHead.astro    # SEO, meta tags, structured data
+│   ├── Header.astro      # Navigation with contact CTAs
+│   └── Footer.astro      # Contact details
+├── data/
+│   └── site.ts           # All configurable content
+├── pages/
+│   └── index.astro       # Homepage
+└── styles/
+    └── global.css        # Brand colors & typography
 
-## 🧞 Commands
+public/
+├── images/
+│   ├── logo.svg          # Dark logo
+│   ├── logo-light.svg    # Light logo (header)
+│   └── og-image.svg      # Social sharing image
+├── favicon.svg
+└── robots.txt
+```
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                           | Action                                           |
-| :-------------------------------- | :----------------------------------------------- |
-| `npm install`                     | Installs dependencies                            |
-| `npm run dev`                     | Starts local dev server at `localhost:4321`      |
-| `npm run build`                   | Build your production site to `./dist/`          |
-| `npm run preview`                 | Preview your build locally, before deploying     |
-| `npm run astro ...`               | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help`         | Get help using the Astro CLI                     |
-| `npm run build && npm run deploy` | Deploy your production site to Cloudflare        |
-| `npm wrangler tail`               | View real-time logs for all Workers              |
+Deployed to Cloudflare Workers. Run:
 
-## 👀 Want to learn more?
+```bash
+npm run build && npm run deploy
+```
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Brand Colors
 
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- Navy: `#0F2A44` - Primary, trust/security
+- Teal: `#1F6F78` - Accent, modern tech
+- Steel: `#5F6B73` - Text
+- Sand: `#F4F6F5` - Backgrounds

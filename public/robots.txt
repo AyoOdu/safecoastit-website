@@ -1,0 +1,12 @@
+# robots.txt for Safe Coast IT Services
+# https://safecoastit.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://safecoastit.com/sitemap-index.xml
+
+# Block common bot paths
+Disallow: /api/
+Disallow: /_astro/
