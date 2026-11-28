@@ -1,179 +1,144 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+/* Safe Coast IT Services — global styles */
 
 :root {
-	/* Safe Coast IT Services Brand Colors */
-	--navy: #0F2A44;           /* Deep Navy Blue - trust, security */
-	--teal: #1F6F78;           /* Coastal Teal - modern tech + coast reference */
-	--steel: #5F6B73;          /* Steel Grey - enterprise feel */
-	--sand: #F4F6F5;           /* Soft Sand / Off-White - warmth & readability */
-	--sage: #6E8F7C;           /* Muted Sage Green - success / enablement (accent) */
+	/* Brand colours */
+	--navy: #0f2a44;
+	--navy-2: #163a5c;
+	--teal: #1f6f78;
+	--teal-bright: #2a8f99;
+	--teal-tint: #e8f3f3;
+	--steel: #5f6b73;
+	--sand: #f4f6f5;
+	--sage: #6e8f7c;
+	--line: #e3e8ea;
+	--ink: #0f2a44;
+	--white: #ffffff;
 
-	/* Mapped to existing variables */
-	--accent: var(--teal);
-	--accent-dark: var(--navy);
-	--black: 15, 42, 68;       /* Navy as RGB */
-	--gray: 95, 107, 115;      /* Steel as RGB */
-	--gray-light: 244, 246, 245; /* Sand as RGB */
-	--gray-dark: 15, 42, 68;   /* Navy as RGB */
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--radius: 14px;
+	--radius-sm: 8px;
+	--shadow: 0 1px 2px rgba(15, 42, 68, 0.04), 0 8px 24px rgba(15, 42, 68, 0.06);
+	--max: 1120px;
 }
-/* Typography - Inter for headings, system fonts for body */
-html {
-	overflow-x: hidden;
-}
-body {
-	font-family: "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Open Sans", sans-serif;
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
-	overflow-x: hidden;
-	width: 100%;
-}
+
 *, *::before, *::after {
 	box-sizing: border-box;
 }
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 80px;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
+body {
+	margin: 0;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 17px;
+	line-height: 1.65;
+	color: var(--ink);
+	background: var(--white);
+	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
 }
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
-}
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent);
-}
-a:hover {
-	color: var(--accent);
+h1, h2, h3, h4 {
+	margin: 0 0 0.5rem;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--navy);
 }
 p {
-	margin-bottom: 1em;
+	margin: 0 0 1em;
 }
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
+a {
+	color: var(--teal);
 }
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
-}
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0px;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-@media (max-width: 720px) {
-	body {
-		font-size: 17px;
-	}
-	main {
-		padding: 1em;
-	}
-	h1 {
-		font-size: 2em;
-	}
-	h2 {
-		font-size: 1.6em;
-	}
-	h3 {
-		font-size: 1.3em;
-	}
 }
 
-@media (max-width: 480px) {
+.container {
+	width: 100%;
+	max-width: var(--max);
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+/* Buttons */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.8em 1.4em;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 0.95rem;
+	text-decoration: none;
+	border: 1.5px solid transparent;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	white-space: nowrap;
+}
+.btn-primary {
+	background: var(--teal);
+	color: var(--white);
+}
+.btn-primary:hover {
+	background: var(--navy);
+	color: var(--white);
+}
+.btn-ghost {
+	background: transparent;
+	color: var(--navy);
+	border-color: var(--line);
+}
+.btn-ghost:hover {
+	border-color: var(--navy);
+	color: var(--navy);
+}
+
+/* Section heading pattern */
+.eyebrow {
+	display: inline-block;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--teal);
+	margin-bottom: 0.75rem;
+}
+.section {
+	padding: 96px 0;
+}
+.section-head {
+	max-width: 640px;
+	margin-bottom: 48px;
+}
+.section-head h2 {
+	font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+}
+.section-head p {
+	color: var(--steel);
+	font-size: 1.05rem;
+	margin: 0;
+}
+
+@media (max-width: 720px) {
 	body {
 		font-size: 16px;
 	}
-	h1 {
-		font-size: 1.75em;
+	.container {
+		padding: 0 16px;
 	}
-	h2 {
-		font-size: 1.4em;
+	.section {
+		padding: 64px 0;
+	}
+	.section-head {
+		margin-bottom: 32px;
 	}
 }
 
 .sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
 	position: absolute !important;
-	height: 1px;
 	width: 1px;
+	height: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }

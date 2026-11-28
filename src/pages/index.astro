@@ -2,16 +2,18 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { hero, services, about, trustSignals, contact, serviceAreas } from '../data/site';
+import { hero, serviceGroups, processSteps, about, trustSignals, contact, serviceAreas } from '../data/site';
 
-// Icon mapping for trust signals
-const icons: Record<string, string> = {
-	'flag-au': '&#127462;&#127482;',
-	'shield': '&#128737;',
-	'check': '&#9989;',
-	'lock': '&#128274;',
-	'chat': '&#128172;',
+// "Draft copy" badges only appear when running locally (npm run dev)
+const showDrafts = import.meta.env.DEV;
+
+const trustIcons: Record<string, string> = {
+	'flag-au': 'flag',
+	shield: 'shield',
+	check: 'check',
+	chat: 'chat',
 };
 ---
 
@@ -23,87 +25,135 @@ const icons: Record<string, string> = {
 	<body>
 		<Header />
 		<main>
-			<!-- Hero Section -->
+			<!-- Hero -->
 			<section class="hero">
-				<h1>{hero.headline}</h1>
-				<p class="hero-text">{hero.subheadline}</p>
-				<div class="hero-ctas">
-					<a href={hero.ctaLink} class="cta-button primary">{hero.ctaText}</a>
-					<a href={hero.secondaryCtaLink} class="cta-button secondary">{hero.secondaryCta}</a>
+				<div class="container hero-grid">
+					<div class="hero-copy">
+						<span class="eyebrow">{hero.eyebrow}</span>
+						<h1>{hero.headline}</h1>
+						<p class="lede">{hero.subheadline}</p>
+						<div class="hero-ctas">
+							<a href={hero.ctaLink} class="btn btn-primary">{hero.ctaText} <Icon name="arrow" size={18} /></a>
+							<a href={hero.secondaryCtaLink} class="btn btn-ghost">{hero.secondaryCta}</a>
+						</div>
+					</div>
+					<aside class="hero-card" aria-label="What we do">
+						<p class="hero-card-title">What we do</p>
+						<ul>
+							{hero.highlights.map((h) => (
+								<li><span class="tick"><Icon name="check" size={16} /></span>{h}</li>
+							))}
+						</ul>
+						<a href={`tel:${contact.phoneRaw}`} class="hero-card-call">
+							<Icon name="phone" size={18} />
+							<span>Talk to us on <strong>{contact.phone}</strong></span>
+						</a>
+					</aside>
 				</div>
 			</section>
 
-			<!-- Trust Signals -->
-			<section class="trust">
-				<div class="trust-grid">
-					{trustSignals.map((signal) => (
+			<!-- Trust strip -->
+			<section class="trust" aria-label="Why Safe Coast IT">
+				<div class="container trust-grid">
+					{trustSignals.map((s) => (
 						<div class="trust-item">
-							<span class="trust-icon" set:html={icons[signal.icon] || ''} />
-							<span>{signal.text}</span>
+							<Icon name={trustIcons[s.icon] ?? 'check'} size={20} />
+							<span>{s.text}</span>
 						</div>
 					))}
 				</div>
 			</section>
 
-			<!-- Services Section -->
-			<section class="services">
-				<h2>Our Services</h2>
-				<div class="service-grid">
-					{services.map((service) => (
-						<div class="service-card">
-							<h3>{service.title}</h3>
-							<ul>
-								{service.items.map((item) => (
-									<li>{item}</li>
+			<!-- Services -->
+			<section id="services" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">Services</span>
+						<h2>How we can help</h2>
+						<p>Two practices, one approach: secure, practical solutions built with your team.</p>
+					</div>
+
+					{serviceGroups.map((group) => (
+						<div class="service-group" id={`services-${group.id}`}>
+							<div class="group-head">
+								<h3>{group.label}</h3>
+								<p>{group.intro}</p>
+							</div>
+							<div class="service-grid">
+								{group.services.map((service) => (
+									<article class="service-card">
+										<div class="service-top">
+											<span class="service-icon"><Icon name={service.icon} /></span>
+											{showDrafts && service.draft && <span class="draft-badge">Draft copy</span>}
+										</div>
+										<h4>{service.title}</h4>
+										<p>{service.summary}</p>
+										<ul>
+											{service.items.map((item) => <li>{item}</li>)}
+										</ul>
+									</article>
 								))}
-							</ul>
-							<p>{service.description}</p>
+							</div>
 						</div>
 					))}
 				</div>
 			</section>
 
-			<!-- About Section -->
-			<section class="about">
-				<h2>{about.title}</h2>
-				<div class="about-content">
-					{about.content.map((paragraph) => (
-						<p>{paragraph}</p>
-					))}
+			<!-- Process -->
+			<section id="process" class="section process">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">How we work</span>
+						<h2>Simple, transparent, hands-on</h2>
+					</div>
+					<ol class="steps">
+						{processSteps.map((step, i) => (
+							<li class="step">
+								<span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+								<h3>{step.title}</h3>
+								<p>{step.text}</p>
+							</li>
+						))}
+					</ol>
 				</div>
 			</section>
 
-			<!-- Service Areas Section -->
-			<section class="service-areas">
-				<h2>Serving Perth & Western Australia</h2>
-				<p class="areas-intro">We provide eCommerce and marketplace solutions to businesses across the Perth metropolitan area and beyond.</p>
-				<div class="areas-list">
-					{serviceAreas.map((area) => (
-						<span class="area-tag">{area}</span>
-					))}
+			<!-- About -->
+			<section id="about" class="section">
+				<div class="container about-grid">
+					<div>
+						<span class="eyebrow">About</span>
+						<h2>{about.title}</h2>
+						{about.content.map((p) => <p class="about-p">{p}</p>)}
+					</div>
+					<div class="areas">
+						<p class="areas-title"><Icon name="pin" size={18} /> Serving Perth &amp; Western Australia</p>
+						<div class="areas-list">
+							{serviceAreas.map((a) => <span>{a}</span>)}
+						</div>
+						<p class="areas-note">Remote engagements available Australia-wide.</p>
+					</div>
 				</div>
 			</section>
 
-			<!-- Contact CTA Section -->
-			<section class="contact-cta">
-				<div class="contact-cta-content">
-					<h2>Ready to Grow Your Online Business?</h2>
-					<p>Get a free consultation to discuss your eCommerce goals. No obligation, just expert advice.</p>
-					<div class="contact-methods">
-						<a href={`tel:${contact.phoneRaw}`} class="contact-method">
-							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-							<div>
-								<span class="contact-label">Call Us</span>
-								<span class="contact-value">{contact.phone}</span>
-							</div>
-						</a>
-						<a href={`mailto:${contact.email}?subject=Free%20Consultation%20Request`} class="contact-method">
-							<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-							<div>
-								<span class="contact-label">Email Us</span>
-								<span class="contact-value">{contact.email}</span>
-							</div>
-						</a>
+			<!-- Contact CTA -->
+			<section id="contact" class="cta-wrap">
+				<div class="container">
+					<div class="cta">
+						<div>
+							<h2>Let's talk about what you want to build</h2>
+							<p>Book a free, no-obligation consultation. We'll give you straight answers on what's worth doing and what it will take.</p>
+						</div>
+						<div class="cta-actions">
+							<a href={`mailto:${contact.email}?subject=Free%20Consultation%20Request`} class="cta-link">
+								<Icon name="mail" size={20} />
+								<span><small>Email</small>{contact.email}</span>
+							</a>
+							<a href={`tel:${contact.phoneRaw}`} class="cta-link">
+								<Icon name="phone" size={20} />
+								<span><small>Call</small>{contact.phone}</span>
+							</a>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -113,460 +163,394 @@ const icons: Record<string, string> = {
 </html>
 
 <style>
-	main {
-		width: 100%;
-		max-width: 100%;
-		margin: 0 auto;
-		padding: 0;
-		overflow-x: hidden;
-	}
-
-	/* Hero Section */
+	/* Hero */
 	.hero {
-		text-align: center;
-		padding: 4em 1.5em;
-		background: linear-gradient(135deg, var(--sand) 0%, white 100%);
-		max-width: 960px;
-		margin: 0 auto;
+		padding: 88px 0 72px;
+		background:
+			radial-gradient(800px 400px at 85% 10%, var(--teal-tint), transparent 70%),
+			linear-gradient(180deg, var(--sand), var(--white));
+	}
+	.hero-grid {
+		display: grid;
+		grid-template-columns: 1.35fr 1fr;
+		gap: 56px;
+		align-items: center;
 	}
 	.hero h1 {
-		font-size: 2.2em;
-		color: var(--navy);
-		margin-bottom: 0.5em;
-		line-height: 1.2;
+		font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+		margin-bottom: 1.25rem;
 	}
-	.hero-text {
-		font-size: 1.1em;
+	.lede {
+		font-size: 1.15rem;
 		color: var(--steel);
-		max-width: 600px;
-		margin: 0 auto 1.5em auto;
-		line-height: 1.6;
+		max-width: 560px;
+		margin-bottom: 2rem;
 	}
 	.hero-ctas {
 		display: flex;
-		gap: 1em;
-		justify-content: center;
 		flex-wrap: wrap;
+		gap: 12px;
 	}
-	.cta-button {
-		display: inline-block;
-		padding: 0.9em 1.8em;
-		border-radius: 4px;
-		text-decoration: none;
+	.hero-card {
+		background: var(--white);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
+		padding: 28px;
+	}
+	.hero-card-title {
 		font-weight: 600;
-		transition: all 0.2s ease;
-	}
-	.cta-button.primary {
-		background: var(--teal);
-		color: white;
-	}
-	.cta-button.primary:hover {
-		background: var(--navy);
-	}
-	.cta-button.secondary {
-		background: white;
 		color: var(--navy);
-		border: 2px solid var(--navy);
+		margin-bottom: 1rem;
 	}
-	.cta-button.secondary:hover {
-		background: var(--navy);
-		color: white;
+	.hero-card ul {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.5rem;
+		display: grid;
+		gap: 12px;
+	}
+	.hero-card li {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--ink);
+	}
+	.tick {
+		display: inline-grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		background: var(--teal-tint);
+		color: var(--teal);
+		flex-shrink: 0;
+	}
+	.hero-card-call {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--line);
+		color: var(--steel);
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+	.hero-card-call strong {
+		color: var(--navy);
 	}
 
-	/* Trust Signals - moved up */
+	/* Trust strip */
 	.trust {
-		padding: 2em 1.5em;
-		background: white;
-		border-bottom: 1px solid rgba(var(--gray), 0.15);
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+		padding: 22px 0;
 	}
 	.trust-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 1em;
-		text-align: center;
-		max-width: 960px;
-		margin: 0 auto;
+		gap: 16px;
 	}
 	.trust-item {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: 0.4em;
-		padding: 0.5em;
+		gap: 10px;
 		color: var(--navy);
-		font-size: 0.9em;
+		font-size: 0.92rem;
+		font-weight: 500;
 	}
-	.trust-icon {
-		font-size: 1.3em;
+	.trust-item :global(svg) {
+		color: var(--teal);
+		flex-shrink: 0;
 	}
 
-	/* Services Section */
-	.services {
-		padding: 3em 1.5em;
-		max-width: 960px;
-		margin: 0 auto;
+	/* Services */
+	.service-group + .service-group {
+		margin-top: 64px;
 	}
-	.services h2 {
-		text-align: center;
-		color: var(--navy);
-		margin-bottom: 1.5em;
+	.group-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 24px;
+		padding-bottom: 16px;
+		margin-bottom: 24px;
+		border-bottom: 1px solid var(--line);
+	}
+	.group-head h3 {
+		font-size: 1.35rem;
+		margin: 0;
+		white-space: nowrap;
+	}
+	.group-head p {
+		margin: 0;
+		color: var(--steel);
+		max-width: 520px;
+		text-align: right;
 	}
 	.service-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1.5em;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 20px;
 	}
 	.service-card {
-		background: white;
-		border: 1px solid rgba(var(--gray), 0.2);
-		border-radius: 8px;
-		padding: 1.5em;
-		transition: box-shadow 0.2s ease;
+		background: var(--white);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		padding: 26px;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 	}
 	.service-card:hover {
-		box-shadow: 0 4px 12px rgba(var(--gray), 0.15);
+		border-color: #c9d6da;
+		box-shadow: var(--shadow);
+		transform: translateY(-2px);
 	}
-	.service-card h3 {
-		color: var(--navy);
-		font-size: 1.2em;
-		margin-bottom: 0.75em;
+	.service-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		margin-bottom: 18px;
 	}
-	.service-card ul {
-		margin: 0 0 1em 0;
-		padding-left: 1.2em;
-		color: var(--steel);
+	.service-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		background: var(--teal-tint);
+		color: var(--teal);
 	}
-	.service-card li {
-		margin-bottom: 0.3em;
+	.draft-badge {
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #8a5a00;
+		background: #fff4d6;
+		border: 1px dashed #e0b44a;
+		border-radius: 999px;
+		padding: 3px 10px;
+	}
+	.service-card h4 {
+		font-size: 1.1rem;
+		margin-bottom: 0.5rem;
 	}
 	.service-card p {
+		color: var(--steel);
+		font-size: 0.95rem;
+		margin-bottom: 1rem;
+	}
+	.service-card ul {
+		list-style: none;
+		padding: 0;
 		margin: 0;
-		color: var(--steel);
-		font-size: 0.95em;
-		border-top: 1px solid rgba(var(--gray), 0.1);
-		padding-top: 1em;
+		display: grid;
+		gap: 6px;
+		font-size: 0.9rem;
+		color: var(--ink);
+	}
+	.service-card li {
+		position: relative;
+		padding-left: 16px;
+	}
+	.service-card li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.65em;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--teal);
+		opacity: 0.6;
 	}
 
-	/* About Section */
-	.about {
-		padding: 3em 1.5em;
-		text-align: center;
-		border-top: 1px solid rgba(var(--gray), 0.2);
-		max-width: 960px;
-		margin: 0 auto;
+	/* Process */
+	.process {
+		background: var(--sand);
 	}
-	.about h2 {
-		color: var(--navy);
-		margin-bottom: 1.5em;
+	.steps {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 20px;
 	}
-	.about-content {
-		max-width: 800px;
-		margin: 0 auto;
-		text-align: left;
+	.step {
+		padding-top: 20px;
+		border-top: 2px solid var(--teal);
 	}
-	.about-content p {
-		margin: 0 0 1.5em 0;
+	.step-num {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--teal);
+	}
+	.step h3 {
+		font-size: 1.15rem;
+		margin: 6px 0 8px;
+	}
+	.step p {
 		color: var(--steel);
-		line-height: 1.8;
-	}
-	.about-content p:last-child {
-		margin-bottom: 0;
+		font-size: 0.95rem;
+		margin: 0;
 	}
 
-	/* Service Areas Section */
-	.service-areas {
-		padding: 3em 1.5em;
-		text-align: center;
-		border-top: 1px solid rgba(var(--gray), 0.2);
-		max-width: 960px;
-		margin: 0 auto;
+	/* About */
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 64px;
+		align-items: start;
 	}
-	.service-areas h2 {
-		color: var(--navy);
-		margin-bottom: 0.5em;
+	.about-grid h2 {
+		font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+		margin-bottom: 1.25rem;
 	}
-	.areas-intro {
+	.about-p {
 		color: var(--steel);
-		margin-bottom: 1.5em;
-		max-width: 600px;
-		margin-left: auto;
-		margin-right: auto;
+		font-size: 1.05rem;
+	}
+	.areas {
+		background: var(--sand);
+		border-radius: var(--radius);
+		padding: 28px;
+	}
+	.areas-title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-weight: 600;
+		color: var(--navy);
+	}
+	.areas-title :global(svg) {
+		color: var(--teal);
 	}
 	.areas-list {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5em;
-		max-width: 100%;
-		margin: 0 auto;
+		gap: 6px;
 	}
-	.area-tag {
-		background: var(--sand);
+	.areas-list span {
+		background: var(--white);
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		padding: 3px 12px;
+		font-size: 0.82rem;
 		color: var(--navy);
-		padding: 0.4em 0.8em;
-		border-radius: 4px;
-		font-size: 0.9em;
-		white-space: nowrap;
+	}
+	.areas-note {
+		margin: 16px 0 0;
+		font-size: 0.88rem;
+		color: var(--steel);
 	}
 
-	/* Contact CTA Section */
-	.contact-cta {
-		padding: 3em 1.5em;
-		background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
-		color: white;
+	/* Contact CTA */
+	.cta-wrap {
+		padding: 0 0 96px;
 	}
-	.contact-cta-content {
-		max-width: 700px;
-		margin: 0 auto;
-		text-align: center;
+	.cta {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 40px;
+		align-items: center;
+		background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--teal) 140%);
+		color: rgba(255, 255, 255, 0.8);
+		border-radius: 20px;
+		padding: 56px;
 	}
-	.contact-cta h2 {
-		color: white;
-		margin-bottom: 0.5em;
+	.cta h2 {
+		color: var(--white);
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		margin-bottom: 0.75rem;
 	}
-	.contact-cta > .contact-cta-content > p {
-		opacity: 0.9;
-		margin-bottom: 2em;
-		font-size: 1.1em;
+	.cta p {
+		margin: 0;
+		font-size: 1.05rem;
 	}
-	.contact-methods {
-		display: flex;
-		justify-content: center;
-		gap: 2em;
-		flex-wrap: wrap;
+	.cta-actions {
+		display: grid;
+		gap: 12px;
 	}
-	.contact-method {
+	.cta-link {
 		display: flex;
 		align-items: center;
-		gap: 0.75em;
-		background: rgba(255, 255, 255, 0.1);
-		padding: 1em 1.5em;
-		border-radius: 8px;
+		gap: 14px;
+		padding: 16px 20px;
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.08);
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		color: var(--white);
 		text-decoration: none;
-		color: white;
-		transition: background 0.2s;
+		font-weight: 600;
+		transition: background 0.15s ease;
 	}
-	.contact-method:hover {
-		background: rgba(255, 255, 255, 0.2);
-		color: white;
+	.cta-link:hover {
+		background: rgba(255, 255, 255, 0.16);
+		color: var(--white);
 	}
-	.contact-method div {
+	.cta-link span {
 		display: flex;
 		flex-direction: column;
-		text-align: left;
+		line-height: 1.3;
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
-	.contact-label {
-		font-size: 0.8em;
-		opacity: 0.8;
-	}
-	.contact-value {
-		font-weight: 600;
-		font-size: 1.1em;
+	.cta-link small {
+		font-weight: 500;
+		font-size: 0.78rem;
+		color: rgba(255, 255, 255, 0.65);
 	}
 
-	/* Tablet */
-	@media (max-width: 720px) {
-		.hero {
-			padding: 2em 1em;
+	/* Responsive */
+	@media (max-width: 960px) {
+		.hero-grid,
+		.about-grid,
+		.cta {
+			grid-template-columns: 1fr;
 		}
-		.hero h1 {
-			font-size: 1.6em;
+		.hero-grid {
+			gap: 40px;
 		}
-		.hero-text {
-			font-size: 0.95em;
+		.about-grid {
+			gap: 40px;
 		}
-		.cta-button {
-			padding: 0.75em 1.25em;
-			font-size: 0.95em;
-		}
-		.trust {
-			padding: 1.5em 1em;
+		.steps {
+			grid-template-columns: repeat(2, 1fr);
 		}
 		.trust-grid {
 			grid-template-columns: repeat(2, 1fr);
-			gap: 0.5em;
-		}
-		.trust-item {
-			font-size: 0.8em;
-			padding: 0.3em;
-		}
-		.services {
-			padding: 2em 1em;
-		}
-		.service-grid {
-			grid-template-columns: 1fr;
-			gap: 1em;
-		}
-		.service-card {
-			padding: 1em;
-		}
-		.service-card h3 {
-			font-size: 1.1em;
-		}
-		.service-card ul {
-			font-size: 0.9em;
-		}
-		.service-card p {
-			font-size: 0.85em;
-		}
-		.about {
-			padding: 2em 1em;
-		}
-		.about-content p {
-			font-size: 0.9em;
-			line-height: 1.7;
-		}
-		.service-areas {
-			padding: 2em 1em;
-		}
-		.service-areas h2 {
-			font-size: 1.4em;
-		}
-		.areas-intro {
-			font-size: 0.85em;
-		}
-		.areas-list {
-			gap: 0.4em;
-		}
-		.area-tag {
-			font-size: 0.75em;
-			padding: 0.3em 0.5em;
-		}
-		.contact-cta {
-			padding: 2em 1em;
-		}
-		.contact-cta h2 {
-			font-size: 1.4em;
-		}
-		.contact-cta-content > p {
-			font-size: 0.9em;
-		}
-		.contact-methods {
-			flex-direction: column;
-			align-items: center;
-			gap: 0.75em;
-		}
-		.contact-method {
-			width: 100%;
-			max-width: 280px;
-			justify-content: center;
-			padding: 0.75em 1em;
-		}
-		.contact-value {
-			font-size: 0.95em;
 		}
 	}
-
-	/* Mobile */
-	@media (max-width: 480px) {
+	@media (max-width: 720px) {
 		.hero {
-			padding: 1.5em 0.75em;
+			padding: 56px 0 48px;
 		}
-		.hero h1 {
-			font-size: 1.35em;
-		}
-		.hero-text {
-			font-size: 0.85em;
-			margin-bottom: 1em;
-		}
-		.hero-ctas {
+		.group-head {
 			flex-direction: column;
-			align-items: stretch;
-			gap: 0.5em;
+			gap: 6px;
 		}
-		.cta-button {
-			text-align: center;
-			padding: 0.7em 1em;
-			font-size: 0.9em;
+		.group-head p {
+			text-align: left;
 		}
-		.trust {
-			padding: 1em 0.75em;
+		.cta {
+			padding: 32px 24px;
+		}
+		.cta-wrap {
+			padding-bottom: 64px;
+		}
+	}
+	@media (max-width: 480px) {
+		.steps {
+			grid-template-columns: 1fr;
 		}
 		.trust-grid {
-			gap: 0.4em;
+			grid-template-columns: 1fr;
+			gap: 10px;
 		}
-		.trust-item {
-			font-size: 0.7em;
-			padding: 0.25em;
-		}
-		.trust-icon {
-			font-size: 1.1em;
-		}
-		.services {
-			padding: 1.5em 0.75em;
-		}
-		.services h2 {
-			font-size: 1.3em;
-			margin-bottom: 0.75em;
-		}
-		.service-card {
-			padding: 0.85em;
-		}
-		.service-card h3 {
-			font-size: 1em;
-			margin-bottom: 0.5em;
-		}
-		.service-card ul {
-			font-size: 0.85em;
-			padding-left: 1em;
-			margin-bottom: 0.75em;
-		}
-		.service-card li {
-			margin-bottom: 0.2em;
-		}
-		.service-card p {
-			font-size: 0.8em;
-			padding-top: 0.75em;
-		}
-		.about {
-			padding: 1.5em 0.75em;
-		}
-		.about h2 {
-			font-size: 1.3em;
-			margin-bottom: 1em;
-		}
-		.about-content p {
-			font-size: 0.85em;
-			line-height: 1.6;
-			margin-bottom: 1em;
-		}
-		.service-areas {
-			padding: 1.5em 0.75em;
-		}
-		.service-areas h2 {
-			font-size: 1.2em;
-		}
-		.areas-intro {
-			font-size: 0.8em;
-			margin-bottom: 1em;
-		}
-		.area-tag {
-			font-size: 0.7em;
-			padding: 0.25em 0.4em;
-		}
-		.contact-cta {
-			padding: 1.5em 0.75em;
-		}
-		.contact-cta h2 {
-			font-size: 1.2em;
-		}
-		.contact-cta-content > p {
-			font-size: 0.85em;
-			margin-bottom: 1.5em;
-		}
-		.contact-method {
-			max-width: 100%;
-			padding: 0.6em 0.85em;
-		}
-		.contact-label {
-			font-size: 0.7em;
-		}
-		.contact-value {
-			font-size: 0.85em;
-		}
-		.contact-method svg {
-			width: 20px;
-			height: 20px;
+		.hero-ctas .btn {
+			flex: 1 1 100%;
+			justify-content: center;
 		}
 	}
 </style>

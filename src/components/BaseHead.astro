@@ -2,7 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
-import { seo, contact, serviceAreas } from '../data/site';
+import { seo, contact, serviceAreas, serviceGroups } from '../data/site';
 import { SITE_TITLE } from '../consts';
 
 interface Props {
@@ -44,17 +44,7 @@ const structuredData = {
 			"name": "Western Australia"
 		}
 	})),
-	"serviceType": [
-		"eCommerce Website Development",
-		"Shopify Development",
-		"BigCommerce Development",
-		"Squarespace Development",
-		"Marketplace Integration",
-		"Amazon Seller Setup",
-		"eBay Store Setup",
-		"Platform Migration",
-		"Woolworths Marketplace Integration"
-	],
+	"serviceType": serviceGroups.flatMap(g => g.services.map(s => s.title)),
 	"hasCredential": {
 		"@type": "EducationalOccupationalCredential",
 		"credentialCategory": "certification",
@@ -115,4 +105,4 @@ const structuredData = {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
 <!-- Inter font for headings -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
