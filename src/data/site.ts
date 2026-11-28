@@ -181,6 +181,18 @@ export const about = {
   ],
 };
 
+/*
+ * COMMUNITY SUPPORT
+ * Shown as a card in the About section. Set `show: false` to hide it.
+ */
+export const community = {
+  show: true,
+  title: "Proud supporter of our paramedics",
+  text: "Safe Coast IT is a local supporter of Ambulance Active, the magazine of the Australasian Council of Ambulance Unions, which represents paramedics from ambulance services across Australia.",
+  linkText: "Visit Ambulance Active",
+  link: "https://ambulanceactive.com.au",
+};
+
 export const trustSignals = [
   {
     icon: "flag-au",

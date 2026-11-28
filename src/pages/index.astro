@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { hero, serviceGroups, processSteps, about, trustSignals, contact, serviceAreas } from '../data/site';
+import { hero, serviceGroups, processSteps, about, trustSignals, contact, serviceAreas, community } from '../data/site';
 
 // "Draft copy" badges only appear when running locally (npm run dev)
 const showDrafts = import.meta.env.DEV;
@@ -126,12 +126,24 @@ const trustIcons: Record<string, string> = {
 						<h2>{about.title}</h2>
 						{about.content.map((p) => <p class="about-p">{p}</p>)}
 					</div>
+					<div class="about-side">
 					<div class="areas">
 						<p class="areas-title"><Icon name="pin" size={18} /> Serving Perth &amp; Western Australia</p>
 						<div class="areas-list">
 							{serviceAreas.map((a) => <span>{a}</span>)}
 						</div>
 						<p class="areas-note">Remote engagements available Australia-wide.</p>
+					</div>
+					{community.show && (
+						<div class="community">
+							<span class="community-icon"><Icon name="heart" size={20} /></span>
+							<div>
+								<p class="community-title">{community.title}</p>
+								<p class="community-text">{community.text}</p>
+								<a href={community.link} class="community-link" target="_blank" rel="noopener">{community.linkText} <Icon name="arrow" size={16} /></a>
+							</div>
+						</div>
+					)}
 					</div>
 				</div>
 			</section>
@@ -443,6 +455,45 @@ const trustIcons: Record<string, string> = {
 		margin: 16px 0 0;
 		font-size: 0.88rem;
 		color: var(--steel);
+	}
+
+	.community {
+		display: flex;
+		gap: 16px;
+		align-items: flex-start;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		padding: 24px 28px;
+		margin-top: 20px;
+	}
+	.community-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 12px;
+		background: var(--teal-tint);
+		color: var(--teal);
+		flex-shrink: 0;
+	}
+	.community-title {
+		font-weight: 600;
+		color: var(--navy);
+		margin: 0 0 6px;
+	}
+	.community-text {
+		color: var(--steel);
+		font-size: 0.92rem;
+		margin: 0 0 10px;
+	}
+	.community-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--teal);
+		text-decoration: none;
 	}
 
 	/* Contact CTA */
